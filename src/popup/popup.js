@@ -94,6 +94,11 @@ function renderHeader() {
   $('#status').innerHTML = `
     <div class="st-txt"><div class="st-k"><span class="dot"></span>${esc(kicker)}</div><div class="st-t" title="${esc(t)}">${esc(t)}</div><div class="st-s" title="${esc(sub)}">${esc(sub)}</div></div>
     <button type="button" class="power" id="power" aria-pressed="${on}" title="${on ? 'Turn the proxy off' : active ? 'Connect again' : 'Pick a proxy below'}" aria-label="${on ? 'Turn the proxy off' : 'Turn the proxy on'}"><span class="knob">${ic('power', 14, 2.6)}</span></button>`;
+  /* "Check this proxy": the full check on the site (/proxy-checker, the IP checker) in a new tab while the proxy works.
+     aeonproxy.com itself skips the proxy (BYPASS_ALWAYS), the checker's own hosts do not, so the page shows the exit. */
+  const chk = $('#chk');
+  chk.hidden = !(on && !busy && !bad);
+  if (!chk.hidden && !chk.innerHTML) chk.innerHTML = `${ic('shield', 14)}<b>Check this proxy</b><span>Leaks, fingerprint, risk score</span>${ic('ext', 12)}`;
   const ex = $('#exit');
   ex.className = 'exit';
   if (on && busy) ex.innerHTML = `<span class="cc">${ic('globe', 14)}</span><div class="exit-main"><span class="sk" style="width:62%"></span><span class="sk" style="width:84%"></span></div>`;
